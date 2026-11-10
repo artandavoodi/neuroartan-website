@@ -91,9 +91,10 @@
 .ui-hover-tooltip::after{
   content:attr(data-label);
   position:absolute;
-  left:calc(100% + var(--spacing-xs));
-  top:50%;
-  transform:translateY(-50%) translateX(-8px);
+  left:var(--hover-tooltip-left,calc(100% + var(--spacing-xs)));
+  top:var(--hover-tooltip-top,50%);
+  bottom:var(--hover-tooltip-bottom,auto);
+  transform:var(--hover-tooltip-hidden-transform,translateY(-50%) translateX(-8px));
   background-color:var(--hover-overlay-bg);
   color:var(--hover-overlay-text);
   padding:4px var(--spacing-xs);
@@ -110,10 +111,19 @@
   z-index:10;
 }
 
-.ui-hover-tooltip:hover::after{
+.ui-hover-tooltip:hover::after,
+.ui-hover-tooltip:focus-visible::after{
   opacity:1;
   visibility:visible;
-  transform:translateY(-50%) translateX(0);
+  transform:var(--hover-tooltip-visible-transform,translateY(-50%) translateX(0));
+}
+
+.ui-hover-tooltip[data-tooltip-position="top"]{
+  --hover-tooltip-left:50%;
+  --hover-tooltip-top:auto;
+  --hover-tooltip-bottom:calc(100% + var(--spacing-xs));
+  --hover-tooltip-hidden-transform:translate(-50%,var(--spacing-xs));
+  --hover-tooltip-visible-transform:translate(-50%,0);
 }
 
 /* =============================================================================

@@ -20,6 +20,10 @@
 /* =============================================================================
    02) SHARED BUTTON / CONTROL BASE
 ============================================================================= */
+:where(button,a[href],summary,select,input:is([type=button],[type=submit],[type=reset],[type=checkbox],[type=radio],[type=file]),[role=button]):not(:disabled):not([aria-disabled=true]):not([inert] *){
+  cursor:pointer;
+}
+
 .ui-button,
 .ui-control{
   appearance:none;

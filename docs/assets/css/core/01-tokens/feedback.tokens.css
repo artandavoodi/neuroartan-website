@@ -251,6 +251,9 @@
   --system-message-border:var(--feedback-neutral-border);
   --system-message-title-color:var(--text-primary-color);
   --system-message-body-color:var(--text-secondary-color);
+  --inline-status-font-size:var(--caption-1-size);
+  --inline-status-line-height:var(--caption-1-line-height);
+  --inline-status-font-weight:var(--font-weight-semibold);
 }
 
 /* =============================================================================

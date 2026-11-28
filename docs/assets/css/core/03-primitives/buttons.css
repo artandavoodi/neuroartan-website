@@ -33,6 +33,12 @@
   align-items:center;
   justify-content:center;
   gap:var(--spacing-sm);
+  min-block-size:var(--button-height-md);
+  padding:var(--spacing-none) var(--button-padding-x-md);
+  border-radius:var(--button-radius-md);
+  color:var(--text-color);
+  font:inherit;
+  text-decoration:none;
   white-space:nowrap;
   border:none;
   background:transparent;

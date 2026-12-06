@@ -1,6 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {readingNavigation,readingProgress} from '../docs/assets/js/core/02-systems/document-reader-markup.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const publicText=value=>escape(value).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>`<a href="mailto:${email}">${email}</a>`);
@@ -24,16 +25,15 @@ for(const name of ['privacy','terms',...catalog.pages.map(p=>p.page)]){
     }).join('');
     return `<section class="legal-page-section" id="${escape(section.id)}"><h2>${escape(section.title)}</h2>${paragraphs}${lists}</section>`;
   }).join('\n');
-  const navigation=data.sections.map(s=>`<a href="#${escape(s.id)}">${escape(s.title)}</a>`).join('\n');
   const documents=await Promise.all(['privacy','terms'].map(async page=>JSON.parse(await readFile(path.join(root,`docs/assets/data/legal/${page}/index.json`),'utf8'))));
   const sidebar=[...documents,...catalog.pages].map(item=>`<a href="/pages/legal/${item.page==='index'?'':`${escape(item.page)}/`}"${item.page===name?' aria-current="page"':''}>${escape(item.title)}</a>`).join('');
   const output=`<section class="legal-page-shell" data-legal-page="${name}" data-effective-date="${escape(data.effectiveDate)}" data-last-updated="${escape(data.lastUpdated)}">
-  <div class="document-reader" data-document-reader>
-  <aside class="document-reader__sidebar"><details data-reader-disclosure><summary>Legal information</summary><nav aria-label="Legal documents">${sidebar}</nav></details></aside>
+  <div class="document-reader" data-document-reader data-reader-progress>
+  ${readingNavigation({browseLabel:'Browse legal documents',hideLabel:'Hide legal documents',links:`<nav aria-label="Legal documents">${sidebar}</nav>`,escape})}
   <article class="document-reader__article"><nav class="document-reader__breadcrumb" aria-label="Breadcrumb"><a href="/">Neuroartan</a><span>/</span><a href="/pages/legal/">Legal</a><span>/</span><span>${escape(data.title)}</span></nav>
   <header class="legal-page-header"><p class="legal-page-eyebrow">Legal</p><h1 class="legal-page-title">${escape(data.title)}</h1><p class="legal-page-intro">${escape(data.intro)}</p><ul class="legal-page-meta publication-meta">${data.meta.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></header>
   <div class="legal-page-divider"></div><div class="legal-page-content">${sections}</div>
-  </article><aside class="document-reader__toc"><details data-reader-disclosure><summary>In this article</summary><nav aria-label="In this article">${navigation}</nav></details></aside>
+  </article>${readingProgress('Reading progress',escape)}
   </div>
 </section>
 `;

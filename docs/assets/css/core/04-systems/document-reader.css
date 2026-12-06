@@ -40,7 +40,7 @@
 .document-reader__navigation-toggle[aria-expanded=false] img { transform:rotate(-90deg); }
 .document-reader__progress { position:relative; inline-size:var(--border-width-hairline); block-size:var(--reader-rail-size); color:var(--text-color); }
 .document-reader__progress::before { content:''; position:absolute; inset:0; background:currentColor; opacity:var(--overlay-opacity-subtle); }
-.document-reader__progress-thumb { position:absolute; inset-block-start:0; inset-inline-start:50%; inline-size:var(--spacing-sm); block-size:var(--spacing-sm); border-radius:var(--radius-circle); transform:translateX(-50%); background:currentColor; opacity:var(--overlay-opacity-open); }
+.document-reader__progress-thumb { position:absolute; inset-block-start:0; inset-inline-start:50%; inline-size:var(--reader-progress-dot-size); block-size:var(--reader-progress-dot-size); border-radius:var(--radius-circle); transform:translateX(-50%); background:currentColor; opacity:var(--overlay-opacity-open); }
 .document-reader[data-reader-progress][data-reader-focus=true] { grid-template-columns:minmax(0,1fr) var(--icon-size-xs); }
 .document-reader[data-reader-progress][data-reader-focus=true] .document-reader__sidebar { display:block; grid-column:1 / -1; position:static; }
 .document-reader[data-reader-progress][data-reader-focus=true] .document-reader__navigation-toggle { max-inline-size:var(--reader-sidebar-max); }

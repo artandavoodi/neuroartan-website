@@ -85,11 +85,9 @@ function setPasswordInputType(input, type) {
 
   if (!active || selectionStart === null || selectionEnd === null) return;
 
-  window.requestAnimationFrame(() => {
-    try {
-      input.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
-    } catch (_) {}
-  });
+  try {
+    input.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+  } catch (_) {}
 }
 
 function updateToggleState(input, toggle) {

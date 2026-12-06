@@ -3,6 +3,7 @@ export function bindDocumentReaders(root=document){
   root.querySelectorAll('[data-document-reader]').forEach(page=>{
     if(page.dataset.readerBound)return;
     page.dataset.readerBound='true';
+    if(page.hasAttribute('data-reader-progress')){bindReadingProgress(page);return;}
     const summary=page.querySelector('.document-reader__toc summary');
     if(summary){
       const label=document.createElement('span');
@@ -49,4 +50,34 @@ export function bindDocumentReaders(root=document){
     addEventListener('scroll',observe,{passive:true});
     update();
   });
+}
+
+function bindReadingProgress(page){
+ const article=page.querySelector('.document-reader__article'),track=page.querySelector('[data-reading-progress]'),thumb=page.querySelector('[data-reading-thumb]'),focus=page.querySelector('[data-reader-focus-toggle]');
+ if(!article||!track||!thumb||!focus)return;
+ const icon=focus.querySelector('img'),compact=matchMedia('(max-width: 1024px), (pointer: coarse)');
+ const disclosures=[...page.querySelectorAll('[data-reader-disclosure]')];
+ const reset=()=>disclosures.forEach(group=>group.open=!compact.matches);
+ reset();compact.addEventListener('change',reset);
+ let frame=0;
+ const update=()=>{
+  frame=0;
+  const bounds=article.getBoundingClientRect(),header=document.querySelector('.site-header')?.getBoundingClientRect().height||0,visible=Math.max(1,innerHeight-header);
+  const progress=bounds.height<=visible?1:Math.min(1,Math.max(0,(header-bounds.top)/(bounds.height-visible)));
+  const extent=Math.min(1,visible/Math.max(1,bounds.height));
+  thumb.style.blockSize=(extent*100)+'%';thumb.style.transform=`translateY(${progress*(track.clientHeight-track.clientHeight*extent)}px)`;
+  track.setAttribute('aria-valuenow',String(Math.round(progress*100)));
+  const sections=[...article.querySelectorAll('section[id]')];
+  const current=sections.reduce((active,section)=>section.getBoundingClientRect().top<=header+visible*.22?section:active,sections[0]);
+  track.setAttribute('aria-valuetext',(current?.querySelector('h2')?.textContent||'Reading')+' · '+Math.round(progress*100)+'%');
+ };
+ const observe=()=>{if(!frame)frame=requestAnimationFrame(update);};
+ focus.onclick=()=>{
+  const hidden=page.dataset.readerFocus!=='true';page.dataset.readerFocus=String(hidden);focus.setAttribute('aria-pressed',String(hidden));
+  focus.setAttribute('aria-label',hidden?'Show reading navigation':'Hide navigation for focused reading');
+  icon.src='/registry/icons/public/assets/core/identity/access/visibility-'+(hidden?'on':'off')+'.svg';observe();
+ };
+ addEventListener('scroll',observe,{passive:true});addEventListener('resize',observe);addEventListener('pageshow',observe);
+ if(typeof ResizeObserver==='function')new ResizeObserver(observe).observe(article);
+ document.fonts?.ready.then(observe);update();
 }

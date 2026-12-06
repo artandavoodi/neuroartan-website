@@ -57,7 +57,7 @@ function bindReadingProgress(page){
  const article=page.querySelector('.document-reader__article'),track=page.querySelector('[data-reading-progress]'),thumb=page.querySelector('[data-reading-thumb]');
  if(!article||!track||!thumb)return;
  const compact=matchMedia('(max-width: 1024px), (pointer: coarse)');
- const navigation=document.querySelector('.site-header,.site-navigation');
+ let navigation=null,resizeObserver;
  const toggle=page.querySelector('[data-reader-nav-toggle]'),links=page.querySelector('[data-reader-navigation]');
  const setNavigation=open=>{if(!toggle||!links)return;toggle.setAttribute('aria-expanded',String(open));const label=toggle.querySelector('[data-reader-nav-label]');if(label)label.textContent=open?toggle.dataset.hideLabel:toggle.dataset.showLabel;links.hidden=!open;page.dataset.readerFocus=String(!open);};
  const reset=()=>setNavigation(!compact.matches);
@@ -65,6 +65,8 @@ function bindReadingProgress(page){
  let frame=0;
  const update=()=>{
   frame=0;
+  const currentNavigation=document.querySelector('.institutional-menu')||document.querySelector('.site-navigation')||document.querySelector('.site-header');
+  if(currentNavigation!==navigation){if(navigation)resizeObserver?.unobserve(navigation);navigation=currentNavigation;if(navigation)resizeObserver?.observe(navigation);}
   const bounds=article.getBoundingClientRect(),header=navigation?.getBoundingClientRect().height||0,visible=Math.max(1,innerHeight-header);
   page.style.setProperty('--reader-header-height',`${header}px`);
   const progress=bounds.height<=visible?1:Math.min(1,Math.max(0,(header-bounds.top)/(bounds.height-visible)));
@@ -79,6 +81,7 @@ function bindReadingProgress(page){
  const observe=()=>{if(!frame)frame=requestAnimationFrame(update);};
  if(toggle)toggle.onclick=()=>{setNavigation(toggle.getAttribute('aria-expanded')!=='true');observe();};
  addEventListener('scroll',observe,{passive:true});addEventListener('resize',observe);addEventListener('pageshow',observe);
- if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(observe);observer.observe(article);if(navigation)observer.observe(navigation);}
+ document.addEventListener('fragment:mounted',observe);
+ if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(observe);resizeObserver.observe(article);}
  document.fonts?.ready.then(observe);update();
 }

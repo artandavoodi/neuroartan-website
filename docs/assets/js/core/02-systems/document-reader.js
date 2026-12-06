@@ -54,12 +54,12 @@ export function bindDocumentReaders(root=document){
 }
 
 function bindReadingProgress(page){
- const article=page.querySelector('.document-reader__article'),track=page.querySelector('[data-reading-progress]'),thumb=page.querySelector('[data-reading-thumb]'),focus=page.querySelector('[data-reader-focus-toggle]');
+ const article=page.querySelector('.document-reader__article'),track=page.querySelector('[data-reading-progress]'),thumb=page.querySelector('[data-reading-thumb]');
  if(!article||!track||!thumb)return;
  const compact=matchMedia('(max-width: 1024px), (pointer: coarse)');
  const navigation=document.querySelector('.site-header,.site-navigation');
  const toggle=page.querySelector('[data-reader-nav-toggle]'),links=page.querySelector('[data-reader-navigation]');
- const setNavigation=open=>{if(!toggle||!links)return;toggle.setAttribute('aria-expanded',String(open));links.hidden=!open;if(focus)focus.hidden=!open;page.dataset.readerFocus=String(!open);};
+ const setNavigation=open=>{if(!toggle||!links)return;toggle.setAttribute('aria-expanded',String(open));const label=toggle.querySelector('[data-reader-nav-label]');if(label)label.textContent=open?toggle.dataset.hideLabel:toggle.dataset.showLabel;links.hidden=!open;page.dataset.readerFocus=String(!open);};
  const reset=()=>setNavigation(!compact.matches);
  reset();compact.addEventListener('change',reset);
  let frame=0;
@@ -68,7 +68,9 @@ function bindReadingProgress(page){
   const bounds=article.getBoundingClientRect(),header=navigation?.getBoundingClientRect().height||0,visible=Math.max(1,innerHeight-header);
   page.style.setProperty('--reader-header-height',`${header}px`);
   const progress=bounds.height<=visible?1:Math.min(1,Math.max(0,(header-bounds.top)/(bounds.height-visible)));
-  thumb.style.transform=`translateY(${progress*Math.max(0,track.clientHeight-thumb.clientHeight)}px)`;
+  const active=bounds.height>visible&&scrollY>0&&bounds.bottom>header&&bounds.top<innerHeight;
+  page.dataset.readerProgressVisible=String(active);track.setAttribute('aria-hidden',String(!active));
+  thumb.style.transform=`translate(-50%,${progress*Math.max(0,track.clientHeight-thumb.clientHeight)}px)`;
   track.setAttribute('aria-valuenow',String(Math.round(progress*100)));
   const sections=[...article.querySelectorAll('section[id]')];
   const current=sections.reduce((active,section)=>section.getBoundingClientRect().top<=header+visible*.22?section:active,sections[0]);
@@ -76,7 +78,6 @@ function bindReadingProgress(page){
  };
  const observe=()=>{if(!frame)frame=requestAnimationFrame(update);};
  if(toggle)toggle.onclick=()=>{setNavigation(toggle.getAttribute('aria-expanded')!=='true');observe();};
- if(focus)focus.onclick=()=>{setNavigation(false);toggle?.focus({preventScroll:true});observe();};
  addEventListener('scroll',observe,{passive:true});addEventListener('resize',observe);addEventListener('pageshow',observe);
  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(observe);observer.observe(article);if(navigation)observer.observe(navigation);}
  document.fonts?.ready.then(observe);update();

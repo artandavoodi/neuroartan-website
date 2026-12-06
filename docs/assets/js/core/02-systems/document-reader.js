@@ -63,7 +63,7 @@ function bindReadingProgress(page){
  let frame=0;
  const update=()=>{
   frame=0;
-  const bounds=article.getBoundingClientRect(),header=document.querySelector('.site-header')?.getBoundingClientRect().height||0,visible=Math.max(1,innerHeight-header);
+  const bounds=article.getBoundingClientRect(),header=document.querySelector('.site-header,.site-navigation')?.getBoundingClientRect().height||0,visible=Math.max(1,innerHeight-header);
   const progress=bounds.height<=visible?1:Math.min(1,Math.max(0,(header-bounds.top)/(bounds.height-visible)));
   const extent=Math.min(1,visible/Math.max(1,bounds.height));
   thumb.style.blockSize=(extent*100)+'%';thumb.style.transform=`translateY(${progress*(track.clientHeight-track.clientHeight*extent)}px)`;

@@ -13,6 +13,9 @@ for(const [i,html] of after.entries()){
   assert.match(html,/class="legal-page-meta publication-meta"/,'Publication dates use the shared metadata component');
   assert(!/<details open data-reader-disclosure/.test(html),'Touch navigation starts closed in initial HTML');
   assert.match(html,/<section class="legal-page-section"/);
+  assert.match(html,/data-document-reader data-reader-progress/,'Public legal pages use the shared reading system');
+  assert.equal((html.match(/data-reader-nav-toggle/g)||[]).length,1,'One navigation action per document');
+  assert(!html.includes('data-reader-focus-toggle'),'No duplicated visibility action');
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,'One public heading per legal page');
   assert(!/<h2>\d+\. /.test(html),'Section headings must not carry decorative numbering');
 }

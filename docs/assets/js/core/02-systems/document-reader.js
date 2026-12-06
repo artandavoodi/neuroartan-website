@@ -16,6 +16,7 @@ export function bindDocumentReaders(root=document){
       focus.setAttribute('aria-pressed','false');
       const icon=document.createElement('img');
       icon.className='document-reader__focus-icon ui-icon-theme-aware';
+      icon.setAttribute('data-monochrome','true');
       icon.src='/registry/icons/public/assets/core/identity/access/visibility-off.svg';
       icon.alt='';
       icon.setAttribute('aria-hidden','true');

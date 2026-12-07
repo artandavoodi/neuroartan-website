@@ -65,7 +65,7 @@ function shouldSkipHover(el) {
 
   return Boolean(
     el.closest(
-      '#institutional-menu, .institutional-menu, .institutional-menu-panels, .institutional-menu-nav, .institutional-menu-utility, #home-platform-shell, .home-platform-shell'
+      '#institutional-menu, .institutional-menu, .institutional-menu-panels, .institutional-menu-nav, .institutional-menu-utility, #home-platform-shell, .home-platform-shell, [data-document-reader]'
     )
   );
 }

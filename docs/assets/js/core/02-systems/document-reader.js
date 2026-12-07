@@ -65,7 +65,7 @@ function bindReadingProgress(page){
  let frame=0;
  const update=()=>{
   frame=0;
-  const currentNavigation=document.querySelector('.institutional-menu')||document.querySelector('.site-navigation')||document.querySelector('.site-header');
+  const currentNavigation=document.querySelector('.institutional-menu')||document.querySelector('.site-navigation')||document.querySelector('.docs-header')||document.querySelector('.site-header');
   if(currentNavigation!==navigation){if(navigation)resizeObserver?.unobserve(navigation);navigation=currentNavigation;if(navigation)resizeObserver?.observe(navigation);}
   const bounds=article.getBoundingClientRect(),header=navigation?.getBoundingClientRect().height||0,visible=Math.max(1,innerHeight-header);
   page.style.setProperty('--reader-header-height',`${header}px`);

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
+import {runInNewContext} from 'node:vm';
 const paths=['index','privacy','terms','cookies','imprint','data','acceptable-use','disclosures','policies','trademark'].map(name=>`docs/pages/legal/${name==='index'?'':`${name}/`}index.html`);
 const before=await Promise.all(paths.map(p=>readFile(p,'utf8')));
 execFileSync(process.execPath,['scripts/build-legal.mjs']);
@@ -28,4 +29,11 @@ for(const name of ['visibility-on','visibility-off']){
   assert(!(await readFile(`docs${icon}`,'utf8')).includes('<circle cx="12" cy="12" r="2"'),'Visibility controls cannot use placeholder dots');
 }
 assert(reader.includes('ui-icon-theme-aware'),'Reader visibility icons follow the shared theme system');
+const hover=await readFile('docs/assets/js/core/01-foundation/hover.js','utf8');
+const sandbox={window:{__artanRunWhenReady:()=>{}},document:{dispatchEvent:()=>{}},CustomEvent:class {}};
+runInNewContext(hover.replace('export function initHoverPrimitive','function initHoverPrimitive'),sandbox);
+const link={dataset:{},children:[],textContent:'Terms of Use',style:{},listeners:[],closest:selector=>selector.includes('[data-document-reader]'),addEventListener(type){this.listeners.push(type);}};
+sandbox.initHoverPrimitive({querySelectorAll:()=>[link]});
+assert.deepEqual(link.style,{},'General text hover must never override shared reader opacity');
+assert.equal(link.listeners.length,0,'Reader hover remains CSS-owned');
 console.log('PASS: standalone legal HTML, publication boundaries, dates and deterministic generation.');

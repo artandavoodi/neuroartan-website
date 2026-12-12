@@ -60,21 +60,21 @@ function getCloseButtons(root = document) {
 }
 
 /* Create a close button line element with appropriate modifier class */
-function createCloseButtonLine(modifierClass) {
-  const line = document.createElement('span');
+function createCloseButtonLine(modifierClass, ownerDocument) {
+  const line = ownerDocument.createElement('span');
   line.className = `global-close-button__line ${modifierClass}`;
   line.setAttribute('aria-hidden', 'true');
   return line;
 }
 
 function isCloseButtonPrimitive(node) {
-  if (!(node instanceof Element)) return false;
+  if (!node?.ownerDocument?.defaultView || !(node instanceof node.ownerDocument.defaultView.Element)) return false;
   if (node.matches('.global-back-button, [data-core-back-button="true"]')) return false;
   return node.matches(CLOSE_BUTTON_SELECTORS);
 }
 
 function normalizeCloseButtonPrimitive(node) {
-  if (!(node instanceof HTMLElement)) return;
+  if (!node?.ownerDocument?.defaultView || !(node instanceof node.ownerDocument.defaultView.HTMLElement)) return;
   if (!isCloseButtonPrimitive(node)) return;
 
   if (node.dataset.closeButtonPrimitiveBound === 'true') return;
@@ -93,8 +93,8 @@ function normalizeCloseButtonPrimitive(node) {
 
   if (!hasGlobalLineSystem) {
     node.replaceChildren(
-      createCloseButtonLine('global-close-button__line--first'),
-      createCloseButtonLine('global-close-button__line--second')
+      createCloseButtonLine('global-close-button__line--first',node.ownerDocument),
+      createCloseButtonLine('global-close-button__line--second',node.ownerDocument)
     );
   }
 

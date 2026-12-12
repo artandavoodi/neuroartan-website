@@ -15,14 +15,9 @@
   pointer-events:auto;
   transition:opacity var(--interaction-motion-fast) var(--interaction-ease-standard),color var(--interaction-motion-fast) var(--interaction-ease-standard),border-color var(--interaction-motion-fast) var(--interaction-ease-standard),background-color var(--interaction-motion-fast) var(--interaction-ease-standard);
 }
-.profile-private-hero__media-action:hover,.profile-private-hero__media-action:focus-visible,
-.profile-media-action:hover,.profile-media-action:focus-visible {
-  border-color:var(--avatar-media-action-border-hover);
-  background:var(--avatar-media-action-bg-hover);
-  color:var(--text-primary-color);
-  opacity:var(--nav-institutional-icon-hover-opacity);
+.profile-private-hero__media-action:focus-visible,
+.profile-media-action:focus-visible {
   outline:none;
-  transform:none;
 }
 .profile-private-hero__media-action--cover,.profile-media-action--cover {
   position:absolute;

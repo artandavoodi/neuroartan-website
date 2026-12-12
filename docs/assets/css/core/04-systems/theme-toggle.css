@@ -68,10 +68,6 @@ html[data-theme="custom"] .theme-toggle:not([data-theme-option]){
 /* =============================================================================
    06) HOVER / FOCUS STATES
 ============================================================================= */
-.theme-toggle:hover{
-  opacity:var(--overlay-opacity-open);
-}
-
 .theme-toggle:focus,
 .theme-toggle:focus-visible{
   outline:none;

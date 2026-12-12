@@ -131,9 +131,7 @@
   transition:var(--interaction-transition-control);
 }
 
-.home-platform-theme__mode-option:hover,
 .home-platform-theme__mode-option:focus-visible{
-  background:var(--button-bg-hover);
   outline:none;
 }
 

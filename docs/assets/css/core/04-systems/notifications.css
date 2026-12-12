@@ -27,6 +27,5 @@
 .system-notification-copy time { color:var(--text-secondary-color); }
 .system-notification-read { display:grid; place-items:center; inline-size:var(--control-height-sm); block-size:var(--control-height-sm); min-inline-size:var(--control-height-sm); border:0; padding:0; background:transparent; color:inherit; cursor:pointer; }
 .system-notification-read::before { content:''; inline-size:var(--notification-read-size); block-size:var(--notification-read-size); border:var(--border-width-hairline) solid currentColor; border-radius:var(--radius-circle); box-sizing:border-box; opacity:var(--state-opacity-muted); transition:background var(--duration-base) var(--ease-standard),opacity var(--duration-base) var(--ease-standard); }
-.system-notification-read:is(:hover,:focus-visible)::before { background:var(--control-bg-hover); opacity:var(--overlay-opacity-open); }
 .system-notification-read:disabled { opacity:var(--state-opacity-muted); cursor:wait; }
 .system-notification-open { display:inline-flex; justify-self:start; border:0; padding:0; background:transparent; color:inherit; font:inherit; text-align:start; cursor:pointer; }

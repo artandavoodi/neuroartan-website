@@ -250,12 +250,8 @@ body.profile-media-editor-open{
     opacity var(--interaction-motion-fast) var(--interaction-ease-standard);
 }
 
-.profile-media-editor__upload:hover,
 .profile-media-editor__upload:focus-within,
-.profile-media-editor__tool-button:hover,
 .profile-media-editor__tool-button:focus-visible{
-  border-color:var(--profile-media-editor-control-border-hover);
-  background:var(--profile-media-editor-control-bg-hover);
   outline:none;
 }
 

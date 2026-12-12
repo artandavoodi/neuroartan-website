@@ -86,12 +86,6 @@
 /* =============================================================================
    05) TOGGLE STATES
 ============================================================================= */
-[data-na-toggle]:hover [data-na-toggle-track],
-.na-toggle:hover .na-toggle__track,
-.ui-toggle:hover .ui-toggle__track{
-  box-shadow:inset var(--spacing-none) var(--spacing-none) var(--spacing-none) var(--border-width-hairline) color-mix(in srgb, var(--text-primary-color) 7%, transparent);
-}
-
 [data-na-toggle]:focus-visible [data-na-toggle-track],
 .na-toggle:focus-visible .na-toggle__track,
 .ui-toggle:focus-visible .ui-toggle__track{

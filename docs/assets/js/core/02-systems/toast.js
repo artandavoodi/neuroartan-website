@@ -1,14 +1,14 @@
 let message,hideTimer,clearTimer;
 // One non-modal success message; validation errors stay beside their fields.
-export function showSaveConfirmation(text='Changes saved.'){
+export function showSaveConfirmation(text='Changes saved.',target=document.body){
   if(!message?.isConnected){
     message=document.createElement('p');
     message.className='system-save-confirmation';
     message.setAttribute('role','status');
     message.setAttribute('aria-live','polite');
     message.setAttribute('aria-atomic','true');
-    document.body.append(message);
   }
+  if(message.parentNode!==target)target.append(message);
   clearTimeout(hideTimer);clearTimeout(clearTimer);
   message.textContent=text;
   message.dataset.visible='false';

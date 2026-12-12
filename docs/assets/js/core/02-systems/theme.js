@@ -495,6 +495,14 @@ export function getCurrentTheme() {
   return getCurrentThemeState().theme;
 }
 
+// Render an isolated preview without changing account preferences or storage.
+export function applyDocumentTheme(targetDocument, nextState = {}) {
+  const state = normalizeThemeState(nextState);
+  applyThemeMetadata(targetDocument.documentElement, state);
+  applyCustomTokenStyles(targetDocument.documentElement, state);
+  return state;
+}
+
 export function applyThemeState(nextState = {}) {
   const currentState = getCurrentThemeState();
   const cleanNextState = removeUndefinedThemeFields(nextState);
@@ -508,10 +516,7 @@ export function applyThemeState(nextState = {}) {
     }
   });
 
-  const html = document.documentElement;
-
-  applyThemeMetadata(html, state);
-  applyCustomTokenStyles(html, state);
+  applyDocumentTheme(document, state);
 
   setSystemState('themeState', state);
   setSystemState('theme', state.theme);

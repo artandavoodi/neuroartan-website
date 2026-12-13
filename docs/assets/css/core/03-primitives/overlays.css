@@ -92,6 +92,7 @@
   content:attr(data-label);
   position:absolute;
   left:var(--hover-tooltip-left,calc(100% + var(--spacing-xs)));
+  right:var(--hover-tooltip-right,auto);
   top:var(--hover-tooltip-top,50%);
   bottom:var(--hover-tooltip-bottom,auto);
   transform:var(--hover-tooltip-hidden-transform,translateY(-50%) translateX(-8px));
@@ -102,7 +103,9 @@
   font-size:11px;
   font-weight:var(--caption-weight);
   line-height:1;
-  white-space:nowrap;
+  white-space:var(--hover-tooltip-white-space,nowrap);
+  max-inline-size:var(--hover-tooltip-max-width,none);
+  overflow-wrap:anywhere;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
@@ -124,6 +127,25 @@
   --hover-tooltip-bottom:calc(100% + var(--spacing-xs));
   --hover-tooltip-hidden-transform:translate(-50%,var(--spacing-xs));
   --hover-tooltip-visible-transform:translate(-50%,0);
+}
+
+.ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align]{
+  --hover-tooltip-white-space:normal;
+  --hover-tooltip-max-width:min(var(--reading-width-sm),calc(100dvw - var(--spacing-xl) * 2));
+  --hover-tooltip-hidden-transform:translateY(var(--spacing-xs));
+  --hover-tooltip-visible-transform:translateY(0);
+}
+.ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align]::after{
+  box-sizing:border-box;
+  inline-size:max-content;
+}
+.ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align="end"]{
+  --hover-tooltip-left:auto;
+  --hover-tooltip-right:0;
+}
+.ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align="start"]{
+  --hover-tooltip-left:0;
+  --hover-tooltip-right:auto;
 }
 
 /* =============================================================================

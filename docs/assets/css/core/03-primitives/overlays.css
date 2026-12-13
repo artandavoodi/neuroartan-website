@@ -132,12 +132,13 @@
 .ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align]{
   --hover-tooltip-white-space:normal;
   --hover-tooltip-max-width:min(var(--reading-width-sm),var(--hover-tooltip-available-width,calc(100dvw - var(--spacing-xl) * 2)));
-  --hover-tooltip-hidden-transform:translate(var(--hover-tooltip-shift,0px),var(--spacing-xs));
-  --hover-tooltip-visible-transform:translate(var(--hover-tooltip-shift,0px),0);
+  --hover-tooltip-hidden-transform:translateY(var(--spacing-xs));
+  --hover-tooltip-visible-transform:translateY(0);
 }
 .ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align]::after{
   box-sizing:border-box;
   inline-size:max-content;
+  translate:var(--hover-tooltip-shift,0px) 0;
 }
 .ui-hover-tooltip[data-tooltip-position="top"][data-tooltip-align="end"]{
   --hover-tooltip-left:auto;

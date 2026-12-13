@@ -46,6 +46,7 @@
   --spacing-none:0;
   --size-full:100%;
   --grid-column-single:1fr;
+  --layout-workspace-section-gap:calc(var(--spacing-lg) * 3);
   --border-width-hairline:1px;
   --site-max-width:1320px;
   --site-header-height:72px;

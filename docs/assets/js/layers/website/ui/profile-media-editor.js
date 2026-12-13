@@ -26,6 +26,7 @@ const RUNTIME = (window.__NEUROARTAN_PROFILE_MEDIA_EDITOR__ ||= {
 
 const TARGET_ADAPTERS = new Map();
 let returnFocus = null;
+let editorHome = null;
 let saving = false;
 
 const CROP_OUTPUT = Object.freeze({
@@ -240,6 +241,12 @@ function renderEditor() {
 
 function openEditor(kind = 'avatar', target = 'profile') {
   returnFocus = document.activeElement;
+  const root = getEditorRoot();
+  const modal = returnFocus?.closest?.('dialog[open]');
+  if (root && modal && !modal.contains(root)) {
+    editorHome = { parent:root.parentNode, next:root.nextSibling };
+    modal.append(root);
+  }
   revokePreviewUrl();
   RUNTIME.open = true;
   RUNTIME.target = TARGET_ADAPTERS.has(target) ? target : 'profile';
@@ -260,6 +267,12 @@ function closeEditor() {
   resetEditorTransform();
   setEditorOpenState(false);
   renderEditor();
+  if (editorHome) {
+    const root = getEditorRoot();
+    const {parent, next} = editorHome;
+    if (root && parent?.isConnected) parent.insertBefore(root, next?.parentNode === parent ? next : null);
+    editorHome = null;
+  }
   if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus();
 }
 
@@ -705,6 +718,8 @@ function bindProfileMediaEditor() {
       return;
     }
     if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
       closeEditor();
       return;
     }
